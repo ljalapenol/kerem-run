@@ -7,7 +7,7 @@ import {
   Wrench
 } from "lucide-react";
 import { ChangeEvent, useRef, useState } from "react";
-import type { GameConfig, RenderPresetId } from "../game/config/schema";
+import type { GameConfig } from "../game/config/schema";
 import { useGameStore } from "./useGameStore";
 
 type NumberPath =
@@ -22,12 +22,6 @@ type NumberPath =
   | ["rendering", "pixelRatio"];
 
 type ColorPath = ["player", "color"] | ["world", "backgroundColor"];
-
-const renderOptions: Array<{ id: RenderPresetId; label: string }> = [
-  { id: "pbr-clean", label: "PBR Clean" },
-  { id: "toon-pop", label: "Toon Pop" },
-  { id: "wire-debug", label: "Wire Debug" }
-];
 
 function setNumberAtPath(config: GameConfig, path: NumberPath, value: number): void {
   const [section, key] = path;
@@ -137,20 +131,6 @@ export function ConfigPanel() {
             onChange={(value) =>
               updateConfig((draft) => {
                 draft.levels.activeLevelId = value;
-              })
-            }
-          />
-
-          <SelectControl
-            label="Render"
-            value={config.rendering.presetId}
-            options={renderOptions.map((option) => ({
-              value: option.id,
-              label: option.label
-            }))}
-            onChange={(value) =>
-              updateConfig((draft) => {
-                draft.rendering.presetId = value as RenderPresetId;
               })
             }
           />

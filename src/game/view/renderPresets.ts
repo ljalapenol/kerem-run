@@ -1,48 +1,20 @@
 import {
   Color,
   Fog,
-  MeshBasicMaterial,
-  MeshStandardMaterial,
-  MeshToonMaterial,
-  type Material,
-  type Scene,
-  type WebGLRenderer
+  type Scene
 } from "three";
-import type { GameConfig, RenderPresetId } from "../config/schema";
+import type { GameConfig } from "../config/schema";
 
-interface MaterialOptions {
-  color: string;
-  roughness?: number;
-  metalness?: number;
-}
-
-export function createMaterialForPreset(
-  presetId: RenderPresetId,
-  options: MaterialOptions
-): Material {
-  if (presetId === "wire-debug") {
-    return new MeshBasicMaterial({
-      color: options.color,
-      wireframe: true
-    });
-  }
-
-  if (presetId === "toon-pop") {
-    return new MeshToonMaterial({
-      color: options.color
-    });
-  }
-
-  return new MeshStandardMaterial({
-    color: options.color,
-    roughness: options.roughness ?? 0.58,
-    metalness: options.metalness ?? 0.02
-  });
+interface RendererLike {
+  setPixelRatio: (value: number) => void;
+  shadowMap: {
+    enabled: boolean;
+  };
 }
 
 export function applyRenderPreset(
   scene: Scene,
-  renderer: WebGLRenderer,
+  renderer: RendererLike,
   config: GameConfig
 ): void {
   const level = config.levels.presets.find((candidate) => candidate.id === config.levels.activeLevelId);
@@ -52,4 +24,3 @@ export function applyRenderPreset(
   renderer.shadowMap.enabled = config.rendering.shadows;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, config.rendering.pixelRatio));
 }
-

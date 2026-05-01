@@ -8,6 +8,8 @@ function dispatchRunnerEvent(name: string): void {
 export function Hud() {
   const runtime = useGameStore((store) => store.runtime);
   const highScore = useGameStore((store) => store.highScore);
+  const performance = useGameStore((store) => store.performance);
+  const qualityPreset = useGameStore((store) => store.shaderSettings.qualityPreset);
   const isPaused = runtime.status === "paused";
 
   return (
@@ -23,6 +25,14 @@ export function Hud() {
       <div className="hud-stat compact">
         <span>Speed</span>
         <strong>{runtime.speed.toFixed(1)}</strong>
+      </div>
+      <div className="hud-stat compact">
+        <span>FPS</span>
+        <strong>{performance.fps > 0 ? performance.fps.toFixed(0) : "--"}</strong>
+      </div>
+      <div className="hud-stat compact">
+        <span>Quality</span>
+        <strong>{qualityPreset}</strong>
       </div>
       <div className={`status-pill ${runtime.status}`}>{runtime.status}</div>
       <div className="hud-actions">
@@ -46,4 +56,3 @@ export function Hud() {
     </aside>
   );
 }
-
